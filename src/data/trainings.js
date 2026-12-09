@@ -7,7 +7,7 @@ const trainings = [
     description:
       'A student trip organized by our faculty, blending hands-on learning with real-world networking. Key takeaways:\n• Practical guidance on building a career in tech\n• Networking with peers and industry-minded professors\n• A reset for creativity — balancing hard work with rest',
     images: [
-      '/assets/img/training/image.png',
+      '/assets/img/training/image.jpg',
       '/assets/img/training/image2.jpg',
       '/assets/img/training/image3.jpg',
     ],

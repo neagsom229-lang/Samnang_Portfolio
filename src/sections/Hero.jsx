@@ -11,6 +11,9 @@ export default function Hero() {
       typeSpeed: 100,
       backSpeed: 50,
       backDelay: 2000,
+      // The markup renders its own blinking cursor next to the typed span,
+      // so stop Typed.js from injecting a second one.
+      showCursor: false,
     });
 
     return () => typed.destroy();
@@ -36,6 +39,10 @@ export default function Hero() {
         src="/assets/img/my-profile-cutout.png"
         alt="Chheang Samnang"
         className="hero-cutout-photo"
+        width="437"
+        height="571"
+        decoding="async"
+        fetchPriority="high"
       />
 
       <p className="hero-role">

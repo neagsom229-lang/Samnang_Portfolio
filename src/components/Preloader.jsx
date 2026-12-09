@@ -1,13 +1,20 @@
 import { useEffect, useState } from 'react';
 
+const HOLD_MS = 350;
+const FADE_MS = 600;
+
 export default function Preloader() {
-  const [show, setShow] = useState(true);
+  const [phase, setPhase] = useState('visible'); // visible -> hiding -> gone
 
   useEffect(() => {
-    const timer = setTimeout(() => setShow(false), 400);
-    return () => clearTimeout(timer);
+    const fadeTimer = setTimeout(() => setPhase('hiding'), HOLD_MS);
+    const removeTimer = setTimeout(() => setPhase('gone'), HOLD_MS + FADE_MS);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
   }, []);
 
-  if (!show) return null;
-  return <div id="preloader"></div>;
+  if (phase === 'gone') return null;
+  return <div id="preloader" className={phase === 'hiding' ? 'is-hiding' : ''} aria-hidden="true"></div>;
 }

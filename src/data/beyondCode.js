@@ -18,7 +18,7 @@ const beyondCode = [
   title: "LessonHub — Entrepreneurship Platform",
   category: "Entrepreneurship & Education",
   description: "An operator-grade entrepreneurship platform curating 13 structured frameworks with worked math, real-world case studies, failure modes, and action checklists for students and founders.",
-  image: 'assets/img/beyondCode/image2.png',
+  image: '/assets/img/beyondCode/image2.png',
   url: "https://entrepreneurship-platform.vercel.app"
 },
  {
@@ -27,7 +27,7 @@ const beyondCode = [
   category: 'Organizational Behavior',
   description:
     'Explores how digital environments reshape workplace behavior through asynchronous communication, algorithmic visibility, data-driven decisions, and blurred work-life boundaries.',
-  image: 'assets/img/beyondCode/image.png',
+  image: '/assets/img/beyondCode/image.png',
   url: 'https://ob-digital-platform-hu521odbb-chheangsamnangs-projects.vercel.app/',
 },
   {

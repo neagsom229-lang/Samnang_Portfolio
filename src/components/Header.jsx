@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle.jsx";
 
@@ -16,6 +16,8 @@ export default function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
+  const headerRef = useRef(null);
+  const menuRef = useRef(null);
 
   useEffect(() => {
     if (!isHome) return;
@@ -37,6 +39,31 @@ export default function Header() {
     return () => observer.disconnect();
   }, [isHome]);
 
+  // Dismiss the mobile menu on Escape, outside click, or route change.
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onPointerDown = (e) => {
+      if (headerRef.current?.contains(e.target)) return;
+      if (menuRef.current?.contains(e.target)) return;
+      setMenuOpen(false);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
   // Every nav item scrolls to its in-page section on the homepage, same as
   // before. If we're on another page (e.g. the standalone /portfolio page),
   // navigate home first and pass along which section to land on once the
@@ -55,7 +82,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="pill-header">
+      <header className="pill-header" ref={headerRef}>
         <button
           type="button"
           className="brand"
@@ -72,6 +99,7 @@ export default function Header() {
               <button
                 type="button"
                 className={activeSection === link.id ? "is-active" : ""}
+                aria-current={activeSection === link.id ? "true" : undefined}
                 onClick={() => scrollToId(link.id)}
               >
                 {link.label}
@@ -86,9 +114,11 @@ export default function Header() {
             type="button"
             className="pill-header-burger"
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="pill-mobile-menu"
           >
-            <i className={`bi ${menuOpen ? "bi-x-lg" : "bi-list"}`}></i>
+            <i className={`bi ${menuOpen ? "bi-x-lg" : "bi-list"}`} aria-hidden="true"></i>
           </button>
           <button
             type="button"
@@ -100,7 +130,12 @@ export default function Header() {
         </div>
       </header>
 
-      <nav className={`pill-mobile-menu${menuOpen ? " is-open" : ""}`}>
+      <nav
+        id="pill-mobile-menu"
+        ref={menuRef}
+        className={`pill-mobile-menu${menuOpen ? " is-open" : ""}`}
+        aria-label="Mobile navigation"
+      >
         {NAV_LINKS.map((link) => (
           <button
             key={link.id}

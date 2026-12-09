@@ -7,6 +7,13 @@ export default function Portfolio() {
   const active = projects[activeIndex];
   const count = projects.length;
 
+  const handleCardKeyDown = (e, index) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setActiveIndex(index);
+    }
+  };
+
   return (
     <section id="work" className="portfolio section">
       <div className="container section-title work-gallery-title-row">
@@ -29,15 +36,18 @@ export default function Portfolio() {
               <div
                 key={project.id}
                 className={`work-card${isActive ? ' is-active' : ''}`}
-                style={{
-                  transform: `translateX(calc(-50% + ${offset * 140}px)) translateY(${isActive ? -14 : 0}px) scale(${isActive ? 1.04 : 0.94})`,
-                  zIndex: count - Math.abs(offset),
-                }}
+                role="button"
+                tabIndex={0}
+                aria-label={`Show project: ${project.title}`}
+                aria-pressed={isActive}
+                style={{ '--offset': offset, zIndex: count - Math.abs(offset) }}
                 onMouseEnter={() => setActiveIndex(index)}
+                onFocus={() => setActiveIndex(index)}
                 onClick={() => setActiveIndex(index)}
+                onKeyDown={(e) => handleCardKeyDown(e, index)}
               >
                 {project.image ? (
-                  <img src={project.image} alt={project.title} loading="lazy" />
+                  <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
                 ) : (
                   <div className="work-card-placeholder">
                     <i className="bi bi-globe2"></i>
@@ -48,7 +58,7 @@ export default function Portfolio() {
           })}
         </div>
 
-        <div className="work-gallery-info">
+        <div className="work-gallery-info" aria-live="polite">
           <h3>{active.title}</h3>
           <p>{active.description}</p>
           {active.url ? (

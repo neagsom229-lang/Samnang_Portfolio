@@ -37,7 +37,7 @@ function TechnicalProjectRow({ project }) {
       {open && (
         <div className="tech-project-row-expanded">
           {project.image && (
-            <img src={project.image} alt={project.title} loading="lazy" />
+            <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
           )}
           <div>
             <p className="tech-project-category">{project.category}</p>
@@ -58,9 +58,9 @@ function TechnicalProjectRow({ project }) {
 
 function BeyondCodeCard({ item }) {
   return (
-    <div className="beyond-code-card">
+    <div className="beyond-code-card" tabIndex={0} role="group" aria-label={item.title}>
       {item.image ? (
-        <img src={item.image} alt={item.title} loading="lazy" />
+        <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
       ) : (
         <div className="beyond-code-placeholder">
           <i className="bi bi-image"></i>
@@ -98,11 +98,15 @@ export default function PortfolioPage() {
             alongside them.
           </p>
 
-          <div className="portfolio-page-tabs">
+          <div className="portfolio-page-tabs" role="tablist" aria-label="Project categories">
             {TABS.map((tab) => (
               <button
                 key={tab.id}
+                id={`tab-${tab.id}`}
                 type="button"
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                aria-controls={`panel-${tab.id}`}
                 className={activeTab === tab.id ? 'is-active' : ''}
                 onClick={() => setActiveTab(tab.id)}
               >
@@ -114,7 +118,12 @@ export default function PortfolioPage() {
       </section>
 
       {activeTab === 'technical' && (
-        <section id="technical" className="section">
+        <section
+          id="technical"
+          className="section"
+          role="tabpanel"
+          aria-labelledby="tab-technical"
+        >
           <div className="container section-title">
             <span className="eyebrow">Technical</span>
             <h2>Technical Projects<span className="blink-caret">|</span></h2>
@@ -132,7 +141,12 @@ export default function PortfolioPage() {
       )}
 
       {activeTab === 'digital' && (
-        <section id="digital" className="section">
+        <section
+          id="digital"
+          className="section"
+          role="tabpanel"
+          aria-labelledby="tab-digital"
+        >
           <div className="container section-title">
             <span className="eyebrow">Digital</span>
             <h2>Beyond Code<span className="blink-caret">|</span></h2>

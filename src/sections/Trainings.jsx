@@ -52,7 +52,7 @@ function TrainingRow({ training, reversed, autoPlayInterval = 3500 }) {
         {hasImages ? (
           <div
             className="training-media-slider"
-            role="button"
+            role="group"
             tabIndex={0}
             onClick={goToNext}
             onKeyDown={handleKeyDown}
@@ -60,13 +60,14 @@ function TrainingRow({ training, reversed, autoPlayInterval = 3500 }) {
             onMouseLeave={() => setIsPaused(false)}
             onFocus={() => setIsPaused(true)}
             onBlur={() => setIsPaused(false)}
-            aria-label={`${training.title} photo ${activeIndex + 1} of ${images.length}. Click to see next photo.`}
+            aria-label={`${training.title} photo ${activeIndex + 1} of ${images.length}. Press Enter to see the next photo.`}
           >
             <img
               key={activeIndex}
               src={images[activeIndex]}
               alt={`${training.title} — photo ${activeIndex + 1} of ${images.length}`}
               loading="lazy"
+              decoding="async"
               className="training-media-img"
             />
 
@@ -95,67 +96,22 @@ function TrainingRow({ training, reversed, autoPlayInterval = 3500 }) {
 
       <div className="training-content">
         {/* Header: Title and Date */}
-        <div
-          className="training-heading-row"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'baseline',
-            gap: '12px',
-            marginBottom: '4px',
-          }}
-        >
-          <h3 style={{ margin: 0 }}>{training.title}</h3>
-          <span
-            className="training-date"
-            style={{ fontSize: '0.875rem', color: '#6b7280', whiteSpace: 'nowrap' }}
-          >
-            {training.date}
-          </span>
+        <div className="training-heading-row">
+          <h3>{training.title}</h3>
+          <span className="training-date">{training.date}</span>
         </div>
 
         {/* Organization */}
-        <p
-          className="training-org"
-          style={{ margin: '0 0 10px 0', fontWeight: '600', color: '#4b5563' }}
-        >
-          {training.org}
-        </p>
+        <p className="training-org">{training.org}</p>
 
         {/* Description */}
-        <p
-          className="training-description"
-          style={{ margin: '0 0 14px 0', lineHeight: 1.6, color: '#374151' }}
-        >
-          {training.description}
-        </p>
+        <p className="training-description">{training.description}</p>
 
         {/* Skill / Category Tags (Separated Pill Badges) */}
         {training.tags && training.tags.length > 0 && (
-          <div
-            className="training-tags"
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '8px',
-              marginBottom: '16px',
-            }}
-          >
+          <div className="training-tags">
             {training.tags.map((tag, idx) => (
-              <span
-                key={idx}
-                className="training-tag"
-                style={{
-                  display: 'inline-block',
-                  padding: '4px 10px',
-                  borderRadius: '9999px',
-                  backgroundColor: '#f3f4f6',
-                  color: '#374151',
-                  fontSize: '0.78rem',
-                  fontWeight: '500',
-                  border: '1px solid #e5e7eb',
-                }}
-              >
+              <span key={idx} className="training-tag">
                 {tag}
               </span>
             ))}
@@ -164,19 +120,9 @@ function TrainingRow({ training, reversed, autoPlayInterval = 3500 }) {
 
         {/* Highlights List */}
         {training.highlights && training.highlights.length > 0 && (
-          <ul
-            className="training-highlights"
-            style={{
-              margin: '0 0 18px 0',
-              paddingLeft: '20px',
-              lineHeight: 1.65,
-              color: '#4b5563',
-            }}
-          >
+          <ul className="training-highlights">
             {training.highlights.map((item, idx) => (
-              <li key={idx} style={{ marginBottom: '6px' }}>
-                {item}
-              </li>
+              <li key={idx}>{item}</li>
             ))}
           </ul>
         )}
@@ -188,13 +134,6 @@ function TrainingRow({ training, reversed, autoPlayInterval = 3500 }) {
             target="_blank"
             rel="noopener noreferrer"
             className="training-cert-link"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontWeight: '600',
-              textDecoration: 'none',
-            }}
           >
             {linkText.toUpperCase()} <i className="bi bi-box-arrow-up-right"></i>
           </a>
@@ -217,8 +156,7 @@ export default function Trainings() {
           Trainings &amp; Activities<span className="blink-caret">|</span>
         </h2>
         <p>
-          Events, Activities, and hands-on trainings I&apos;ve taken part in — add your own as
-          you complete them.
+          Events, activities, and hands-on trainings I&apos;ve taken part in.
         </p>
       </div>
       <div className="container">

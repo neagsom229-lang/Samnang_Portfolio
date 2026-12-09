@@ -19,7 +19,7 @@ export default function Awards() {
           <div className="awards-photo-grid">
             {tiles.map((src, i) =>
               src ? (
-                <img key={i} src={src} alt="" className="awards-photo" />
+                <img key={i} src={src} alt="" className="awards-photo" loading="lazy" decoding="async" />
               ) : (
                 <div key={i} className="awards-photo awards-photo-placeholder">
                   <i className="bi bi-image"></i>

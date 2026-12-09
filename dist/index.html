@@ -11,9 +11,24 @@
     <link href="/assets/img/favicon.png" rel="icon" />
     <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
 
+    <!-- Apply the saved theme before first paint to avoid a flash of the
+         wrong color scheme. ThemeToggle keeps this in sync afterwards. -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme);
+          }
+        } catch (e) {
+          /* localStorage can be unavailable (private mode) — default theme wins. */
+        }
+      })();
+    </script>
+
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/" rel="preconnect" />
-    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -27,12 +42,11 @@
     <link href="/assets/css/main.css" rel="stylesheet" />
     <!-- Theme CSS File (redesign — loaded last so it wins) -->
     <link href="/assets/css/theme.css" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index-CpTidV6R.js"></script>
+    <script type="module" crossorigin src="/assets/index-DO8KxVC2.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-PTugdkvS.css">
   </head>
   <body class="index-page">
     <div id="root"></div>
-    
-    <!-- ✅ CORRECT: Vite will find this in src/main.jsx -->
+
   </body>
 </html>

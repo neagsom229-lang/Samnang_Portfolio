@@ -5,40 +5,26 @@ export default function Contact() {
     window.dispatchEvent(new Event(OPEN_MESSAGE_POPUP_EVENT));
   };
 
-  const scrollToResume = (e) => {
-    e.preventDefault();
-    document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section id="contact" className="contact section">
       <div className="container">
         <div className="row gy-5 align-items-start">
           {/* Left column - mega heading, subtitle, CTAs */}
           <div className="col-lg-6">
-  <span className="eyebrow">Get In Touch</span>
-  <h2 className="contact-mega">LET&apos;S WORK<br />TOGETHER</h2>
-  <p className="contact-mega-sub">Looking for the next problem worth solving.</p>
-  <p className="contact-mega-body">
-    I&apos;m open to opportunities where I can contribute to software testing, web
-    development, IT operations, and digital workflows.
-  </p>
+            <span className="eyebrow">Get In Touch</span>
+            <h2 className="contact-mega">LET&apos;S WORK<br />TOGETHER</h2>
+            <p className="contact-mega-sub">Looking for the next problem worth solving.</p>
+            <p className="contact-mega-body">
+              I&apos;m open to opportunities where I can contribute to software testing, web
+              development, IT operations, and digital workflows.
+            </p>
 
-  <div className="contact-cta-row">
-    <button type="button" className="btn-outline-modern" onClick={openMessagePopup}>
-      Send Me a Message
-    </button>
-
-    {/* <a
-      href="https://canva.link/o6yw4cfua1vw2j7"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="btn-gradient"
-    >
-      View Resume <i className="bi bi-box-arrow-up-right"></i>
-    </a> */}
-  </div>
-</div>
+            <div className="contact-cta-row">
+              <button type="button" className="btn-outline-modern" onClick={openMessagePopup}>
+                Send Me a Message
+              </button>
+            </div>
+          </div>
 
           {/* Right column - stacked contact cards */}
           <div className="col-lg-6">
@@ -84,6 +70,7 @@ export default function Contact() {
                     <p className="contact-card-value">+855 979 325 903</p>
                   </div>
                 </div>
+                <i className="bi bi-arrow-up-right"></i>
               </a>
             </div>
           </div>

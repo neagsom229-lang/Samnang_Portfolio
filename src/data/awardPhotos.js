@@ -15,8 +15,8 @@ const awardPhotos = [
   '/assets/img/Awards/photo2.jpg',
   '/assets/img/Awards/photo3.jpg',
   '/assets/img/Awards/photo4.jpg',
-  '/assets/img/Awards/photo5.jpg',
-  '/assets/img/Awards/photo6.jpg',
+  // Add more entries here once you upload the matching files to
+  // public/assets/img/Awards/ (the grid shows placeholders for the rest).
 ];
 
 export default awardPhotos;

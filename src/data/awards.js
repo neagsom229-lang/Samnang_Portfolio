@@ -16,9 +16,15 @@
  */
 
 const awards = [
-  // Replace these two sample rows with your real awards.
-  { id: 1, title: 'Graduate English Diploma', icon: 'bi bi-mortarboard', link: '' },
-  { id: 2, title: 'Performance Score', icon: 'bi bi-trophy', link: '' },
+  {
+    id: 1,
+    title: 'Elements of AI – Certificate of Completion (University of Helsinki, 2 ECTS)',
+    icon: 'bi bi-award',
+    link: 'https://certificates.mooc.fi/validate/2kvr3qwsjmh',
+  },
+  // Replace the sample rows below with your real awards.
+  { id: 2, title: 'Graduated English', icon: 'bi bi-mortarboard', link: '' },
+
 ];
 
 export default awards;
